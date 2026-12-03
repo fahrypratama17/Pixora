@@ -1,6 +1,4 @@
-import type { JSX } from 'react'
-
-const AppSidebar = (): JSX.Element => {
+const AppSidebar = () => {
   return <div>AppSidebar</div>
 }
 
