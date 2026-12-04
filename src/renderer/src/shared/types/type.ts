@@ -17,3 +17,10 @@ export interface FormatProps<T extends string> {
   options: readonly FormatOption<T>[]
   onChange: (value: T) => void
 }
+
+export interface QualitySliderProps {
+  value: number
+  onChange: (value: number) => void
+  disabled?: boolean
+  label: string
+}
