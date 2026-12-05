@@ -22,5 +22,5 @@ export interface QualitySliderProps {
   value: number
   onChange: (value: number) => void
   disabled?: boolean
-  label: string
+  label?: string
 }
