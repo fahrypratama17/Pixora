@@ -1,3 +1,5 @@
+import { ReactNode } from 'react'
+
 export type ImageExtension = 'png' | 'jpg' | 'jpeg' | 'webp' | 'avif'
 
 export interface QueuedImage {
@@ -17,4 +19,10 @@ export interface ImageQueueState {
   removeImage: (id: string) => void
   clearImage: () => void
   selectImage: (id: string) => void
+}
+
+export interface StatCardProps {
+  icon: ReactNode;
+  value: string;
+  label: string;
 }
