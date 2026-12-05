@@ -26,3 +26,10 @@ export interface StatCardProps {
   value: string;
   label: string;
 }
+
+export interface WorkspaceProps {
+  title: string;
+  description: string;
+  settings: ReactNode;
+  actionLabel: string;
+}
