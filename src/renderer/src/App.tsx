@@ -1,33 +1,25 @@
-import Versions from './shared/components/Versions'
-import electronLogo from './assets/electron.svg'
+import AppShell from './app/AppShell'
+import { PixoraFeature } from './app/AppSidebar'
+import { useState } from 'react'
+import ConverterPage from './features/converter/container/ConverterPage'
+import CompressorPage from './features/compressor/container/CompressorPage'
+import ResizerPage from './features/resizer/container/ResizerPage'
+import { Toaster } from 'sonner'
 
 function App(): React.JSX.Element {
-  const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
+  const [active, setActive] = useState<PixoraFeature>('converter')
 
   return (
     <>
-      <img alt="logo" className="logo" src={electronLogo} />
-      <div className="creator">Powered by electron-vite</div>
-      <div className="text">
-        Build an Electron app with <span className="react">React</span>
-        &nbsp;and <span className="ts">TypeScript</span>
-      </div>
-      <p className="tip">
-        Please try pressing <code>F12</code> to open the devTool
-      </p>
-      <div className="actions">
-        <div className="action">
-          <a href="https://electron-vite.org/" target="_blank" rel="noreferrer">
-            Documentation
-          </a>
-        </div>
-        <div className="action">
-          <a target="_blank" rel="noreferrer" onClick={ipcHandle}>
-            Send IPC
-          </a>
-        </div>
-      </div>
-      <Versions></Versions>
+      <AppShell active={active} onNavigate={setActive}>
+        {active === 'converter' && <ConverterPage />}
+
+        {active === 'compressor' && <CompressorPage />}
+
+        {active === 'resizer' && <ResizerPage />}
+      </AppShell>
+
+      <Toaster position='bottom-right' theme='dark' richColors closeButton />
     </>
   )
 }
