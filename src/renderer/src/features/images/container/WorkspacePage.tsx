@@ -1,9 +1,9 @@
 import { ArrowRight, CheckCircle2, Cpu, FolderClosed, LockKeyhole } from 'lucide-react'
 import { useImageQueueStore } from '../store/image-queue.store'
 import { WorkspaceProps } from '../types/type'
-import ImageDropZone from './ImageDropZone'
-import ImageQeueu from './ImageQeueu'
-import StatCard from './StatCard'
+import ImageDropZone from '../components/ImageDropZone'
+import ImageQeueu from '../components/ImageQeueu'
+import StatCard from '../components/StatCard'
 
 export const WorkspacePage = ({ title, description, settings, actionLabel }: WorkspaceProps) => {
   const imageCount = useImageQueueStore(state => state.images.length)
