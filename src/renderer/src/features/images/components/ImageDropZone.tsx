@@ -1,45 +1,8 @@
-import { useDropzone } from 'react-dropzone'
-import { useCallback } from 'react'
-import { useImageQueueStore } from '../store/image-queue.store'
-import { toast } from 'sonner'
-import { MAX_FILE_SIZE } from '../types/const'
+import { useImageDropzone } from '../hooks/use-image-dropzone'
 import { UploadCloud, FolderOpen, FileImage, Plus } from 'lucide-react'
 
 const ImageDropZone = () => {
-  const addImages = useImageQueueStore(state => state.addImages)
-
-  const handleDrop = useCallback(
-    (files: File[]) => {
-      const count = addImages(files)
-
-      if (count > 0) {
-        toast.success(`${count} gambar berhasil ditambahkan`)
-      } else {
-        toast.info('Tidak ada gambar baru')
-      }
-    },
-    [addImages]
-  )
-
-  const { getRootProps, getInputProps, open, isDragActive, isDragReject } = useDropzone({
-    onDropAccepted: handleDrop,
-    onDropRejected: rejections => {
-      const reasons = [...new Set(rejections.flatMap(item => item.errors.map(error => error.code)))]
-
-      toast.error(`File ditolak: ${reasons.join(', ')}`)
-    },
-    noClick: true,
-    noKeyboard: true,
-    multiple: true,
-    maxSize: MAX_FILE_SIZE,
-
-    accept: {
-      'image/png': ['.png'],
-      'image/jpeg': ['.jpg', '.jpeg'],
-      'image/webp': ['.webp'],
-      'image/avif': ['.avif']
-    }
-  })
+  const { getRootProps, getInputProps, open, isDragActive, isDragReject } = useImageDropzone()
 
   return (
     <div
