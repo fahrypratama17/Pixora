@@ -16,5 +16,5 @@ export interface ImageQueueState {
   addImages: (files: File[]) => number
   removeImage: (id: string) => void
   clearImage: () => void
-  selectedImage: (id: string) => void
+  selectImage: (id: string) => void
 }
