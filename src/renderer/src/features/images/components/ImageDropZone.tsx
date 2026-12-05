@@ -25,7 +25,7 @@ const ImageDropZone = () => {
         {isDragActive ? 'Lepaskan gambar di sini' : 'Drag & Drop Images'}
       </h3>
 
-      <p className='mt-2 text-sm text-slate-400'>Tambahkan gambar untuk mulai memproses.</p>
+      <p className='mt-2 text-sm text-slate-400'>Add image to start proccess</p>
 
       <button
         type='button'
