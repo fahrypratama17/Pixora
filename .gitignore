@@ -6,4 +6,6 @@ out
 *.log*
 
 .vscode
+.vscode/*
 .idea
+.idea/*
