@@ -1,12 +1,22 @@
 import { Button } from '@/shared/components/ui/button'
 import { useImageQueue } from '../hooks/use-image-queue'
-import { Check, Files, Search, Trash2, X } from 'lucide-react'
+import { Check, Files, Search, Trash2, X, LoaderCircle, CircleAlert } from 'lucide-react'
 import { Input } from '@/shared/components/ui/input'
 import { formatBytes } from '../lib/image-utils'
 
 const ImageQeueu = () => {
-  const { images, selectedId, selectedImage, filteredImages, query, setQuery, selectImage, removeImage, clearImage } =
-    useImageQueue()
+  const {
+    images,
+    selectedId,
+    selectedImage,
+    filteredImages,
+    processing,
+    query,
+    setQuery,
+    selectImage,
+    removeImage,
+    clearImages
+  } = useImageQueue()
 
   return (
     <section className='rounded-2xl border border-slate-800 bg-[#151c23] p-6'>
@@ -20,7 +30,8 @@ const ImageQeueu = () => {
         {images.length > 0 && (
           <Button
             type='button'
-            onClick={clearImage}
+            onClick={clearImages}
+            disabled={processing}
             className='flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-red-400 hover:bg-red-950/30'
           >
             <Trash2 className='h-4 w-4' />
@@ -80,17 +91,56 @@ const ImageQeueu = () => {
                     </p>
                   </div>
 
-                  <Check className='hidden h-4 w-4 text-lime-400 sm:block' />
+                  {image.status === 'success' && <Check className='hidden h-4 w-4 text-lime-400 sm:block' />}
                 </button>
 
                 <button
                   type='button'
-                  aria-label={`Remove ${image.name}`}
                   onClick={() => removeImage(image.id)}
+                  disabled={processing}
                   className='rounded-lg p-2 text-slate-500 hover:bg-red-950/30 hover:text-red-400'
                 >
                   <X className='h-4 w-4' />
                 </button>
+
+                <div className='mt-2'>
+                  {image.status === 'pending' && <span className='text-xs text-slate-500'>Ready</span>}
+
+                  {image.status === 'processing' && (
+                    <span className='flex items-center gap-2 text-xs text-blue-400'>
+                      <LoaderCircle className='h-3 w-3 animate-spin' />
+                      Processing...
+                    </span>
+                  )}
+
+                  {image.status === 'success' && (
+                    <div className='space-y-1'>
+                      <p className='text-xs font-medium text-lime-400'>Completed</p>
+
+                      {image.outputSize !== undefined && (
+                        <p className='text-xs text-slate-400'>
+                          {formatBytes(image.size)}
+                          {' → '}
+                          {formatBytes(image.outputSize)}
+                        </p>
+                      )}
+
+                      {image.outputPath && (
+                        <p title={image.outputPath} className='max-w-52 truncate text-xs text-slate-500'>
+                          {image.outputPath}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {image.status === 'error' && (
+                    <div className='flex items-start gap-2 text-xs text-red-400'>
+                      <CircleAlert className='h-3 w-3 shrink-0' />
+
+                      <span className='wrap-break-word'>{image.error ?? 'Processing failed'}</span>
+                    </div>
+                  )}
+                </div>
               </div>
             )
           })}

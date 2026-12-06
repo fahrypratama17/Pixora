@@ -7,7 +7,8 @@ export const useImageQueue = () => {
 
   const selectImage = useImageQueueStore(state => state.selectImage)
   const removeImage = useImageQueueStore(state => state.removeImage)
-  const clearImage = useImageQueueStore(state => state.clearImage)
+  const processing = useImageQueueStore(state => state.processing)
+  const clearImages = useImageQueueStore(state => state.clearImages)
 
   const [query, setQuery] = useState('')
 
@@ -23,6 +24,7 @@ export const useImageQueue = () => {
 
   return {
     images,
+    processing,
     selectedId,
     selectedImage,
     filteredImages,
@@ -30,6 +32,6 @@ export const useImageQueue = () => {
     setQuery,
     selectImage,
     removeImage,
-    clearImage
+    clearImages
   }
 }
