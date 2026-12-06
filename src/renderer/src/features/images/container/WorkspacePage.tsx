@@ -1,31 +1,40 @@
-import { ArrowRight, CheckCircle2, Cpu, FolderClosed, LockKeyhole } from 'lucide-react'
-import { useImageQueueStore } from '../store/image-queue.store'
-import { WorkspaceProps } from '../types/type'
+import type { ReactNode } from 'react'
+import { ArrowRight, FolderOpen, RotateCcw, LoaderCircle, ShieldCheck } from 'lucide-react'
 import ImageDropZone from '../components/ImageDropZone'
 import ImageQeueu from '../components/ImageQeueu'
-import StatCard from '../components/StatCard'
+import type { PixoraFeature } from '@/app/AppSidebar'
+import { useImageProcessor } from '../hooks/use-image-proccessor'
+import { useImageQueueStore } from '../store/image-queue.store'
 
-export const WorkspacePage = ({ title, description, settings, actionLabel }: WorkspaceProps) => {
-  const imageCount = useImageQueueStore(state => state.images.length)
+interface Props {
+  mode: PixoraFeature
+  title: string
+  description: string
+  settings: ReactNode
+  actionLabel: string
+}
+
+export function WorkspacePage({ mode, title, description, settings, actionLabel }: Props) {
+  const images = useImageQueueStore(state => state.images)
+
+  const { outputDirectory, processing, selectOutputDirectory, resetOutputDirectory, processImages } =
+    useImageProcessor(mode)
+
+  const completed = images.filter(image => image.status === 'success' || image.status === 'error').length
+
+  const progress = images.length > 0 ? Math.round((completed / images.length) * 100) : 0
 
   return (
-    <div className='mx-auto max-360 space-y-8 p-6 lg:p-10'>
-      <div className='flex flex-wrap items-start justify-between gap-4'>
-        <div>
-          <p className='mb-2 text-xs font-semibold uppercase tracking-widest text-lime-400'>Pixora Image Toolkit</p>
+    <div className='mx-auto max-w-360 space-y-8 p-6 lg:p-10'>
+      <div>
+        <p className='mb-2 text-xs font-semibold uppercase tracking-widest text-lime-400'>Pixora Image Toolkit</p>
 
-          <h1 className='text-3xl font-bold tracking-tight text-white'>
-            {title}
-            <span className='text-lime-300'>.</span>
-          </h1>
+        <h1 className='text-3xl font-bold text-white'>
+          {title}
+          <span className='text-lime-300'>.</span>
+        </h1>
 
-          <p className='mt-3 max-w-xl text-sm text-slate-400'>{description}</p>
-        </div>
-
-        <div className='flex items-center gap-2 rounded-full border border-lime-900/50 bg-lime-950/30 px-4 py-2 text-xs text-lime-300'>
-          <LockKeyhole className='h-4 w-4' />
-          Private & Offline
-        </div>
+        <p className='mt-3 text-sm text-slate-400'>{description}</p>
       </div>
 
       <div className='grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_350px]'>
@@ -34,38 +43,94 @@ export const WorkspacePage = ({ title, description, settings, actionLabel }: Wor
 
           <ImageQeueu />
 
-          <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
-            <StatCard icon={<FolderClosed />} value={String(imageCount)} label='Images Queued' />
+          <div className='flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 p-4'>
+            <ShieldCheck className='h-5 w-5 text-lime-300' />
 
-            <StatCard icon={<CheckCircle2 />} value='Offline' label='Local Preview' />
+            <div>
+              <p className='text-sm font-semibold text-white'>Local Image Processing</p>
 
-            <StatCard icon={<Cpu />} value='4' label='Supported Inputs' />
+              <p className='mt-1 text-xs text-slate-400'>Images are processed locally using Sharp.</p>
+            </div>
           </div>
         </div>
 
-        <aside className='min-w-0 rounded-2xl border border-slate-800 bg-[#151c23] xl:sticky xl:top-6'>
+        <aside className='rounded-2xl border border-slate-800 bg-[#151c23] xl:sticky xl:top-6'>
           <div className='border-b border-slate-800 p-6'>
             <h2 className='text-lg font-semibold text-white'>Output Settings</h2>
 
             <p className='mt-2 text-xs text-slate-500'>Customize your image output</p>
           </div>
 
-          <div className='p-6'>{settings}</div>
+          <div className='space-y-7 p-6'>
+            {settings}
+
+            <div className='border-t border-slate-800 pt-6'>
+              <h3 className='text-sm font-semibold text-white'>Output Directory</h3>
+
+              <p className='mt-2 text-xs text-slate-500'>{outputDirectory ?? 'Same folder as source image'}</p>
+
+              <div className='mt-4 flex gap-2'>
+                <button
+                  type='button'
+                  disabled={processing}
+                  onClick={selectOutputDirectory}
+                  className='flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 py-3 text-xs font-medium text-white hover:border-lime-500 disabled:opacity-50'
+                >
+                  <FolderOpen className='h-4 w-4' />
+                  Browse
+                </button>
+
+                <button
+                  type='button'
+                  disabled={processing}
+                  onClick={resetOutputDirectory}
+                  aria-label='Reset output folder'
+                  className='rounded-xl border border-slate-700 p-3 text-slate-400 hover:text-white disabled:opacity-50'
+                >
+                  <RotateCcw className='h-4 w-4' />
+                </button>
+              </div>
+            </div>
+          </div>
 
           <div className='border-t border-slate-800 p-6'>
+            {processing && (
+              <div className='mb-5 space-y-3'>
+                <div className='flex justify-between text-xs text-slate-400'>
+                  <span>Processing images...</span>
+                  <span>{progress}%</span>
+                </div>
+
+                <div className='h-2 overflow-hidden rounded-full bg-slate-800'>
+                  <div className='h-full rounded-full bg-lime-400 transition-all' style={{ width: `${progress}%` }} />
+                </div>
+
+                <p className='text-xs text-slate-500'>
+                  {completed} of {images.length} completed
+                </p>
+              </div>
+            )}
+
             <button
               type='button'
-              disabled
-              title='Backend Sharp belum terhubung'
-              className='flex w-full items-center justify-center gap-2 rounded-xl bg-lime-900/40 px-4 py-3 text-sm font-semibold text-lime-300/50'
+              disabled={processing || images.length === 0}
+              onClick={processImages}
+              className='flex w-full items-center justify-center gap-2 rounded-xl bg-lime-300 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200 disabled:cursor-not-allowed disabled:opacity-40'
             >
-              {actionLabel}
-              <ArrowRight className='h-4 w-4' />
+              {processing ? (
+                <>
+                  <LoaderCircle className='h-4 w-4 animate-spin' />
+                  Processing...
+                </>
+              ) : (
+                <>
+                  {actionLabel}
+                  <ArrowRight className='h-4 w-4' />
+                </>
+              )}
             </button>
 
-            <p className='mt-3 text-center text-xs leading-5 text-slate-500'>
-              Processing will be available after Electron IPC + Sharp integration.
-            </p>
+            <p className='mt-3 text-center text-xs text-slate-500'>{images.length} image(s) in queue</p>
           </div>
         </aside>
       </div>
