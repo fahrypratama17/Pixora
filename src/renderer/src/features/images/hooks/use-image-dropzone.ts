@@ -6,6 +6,7 @@ import { useImageQueueStore } from '../store/image-queue.store'
 import { MAX_FILE_SIZE } from '../types/const'
 
 export const useImageDropzone = () => {
+  const processing = useImageQueueStore(state => state.processing)
   const addImages = useImageQueueStore(state => state.addImages)
 
   const handleDrop = useCallback(
@@ -21,30 +22,16 @@ export const useImageDropzone = () => {
     [addImages]
   )
 
-  const handleReject = useCallback(
-    (rejections: FileRejection[]) => {
-      const reasons = [
-        ...new Set(
-          rejections.flatMap(item =>
-            item.errors.map(error => error.code)
-          )
-        )
-      ]
+  const handleReject = useCallback((rejections: FileRejection[]) => {
+    const reasons = [...new Set(rejections.flatMap(item => item.errors.map(error => error.code)))]
 
-      toast.error(`File ditolak: ${reasons.join(', ')}`)
-    },
-    []
-  )
+    toast.error(`File ditolak: ${reasons.join(', ')}`)
+  }, [])
 
-  const {
-    getRootProps,
-    getInputProps,
-    open,
-    isDragActive,
-    isDragReject
-  } = useDropzone({
+  const { getRootProps, getInputProps, open, isDragActive, isDragReject } = useDropzone({
     onDropAccepted: handleDrop,
     onDropRejected: handleReject,
+    disabled: processing,
     noClick: true,
     noKeyboard: true,
     multiple: true,
