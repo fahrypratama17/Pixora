@@ -2,7 +2,7 @@ import SettingField from '@/shared/components/SettingField'
 import { useCompressorSetting } from '../hooks/use-compressor-setting'
 import FormatPicker from '@/shared/components/FormatPicker'
 import QualitySlider from '@/shared/components/QualitySlider'
-import { Info, TrendingDown } from 'lucide-react'
+import { Info } from 'lucide-react'
 import { formats } from '../const/const'
 
 const CompressorSettings = () => {

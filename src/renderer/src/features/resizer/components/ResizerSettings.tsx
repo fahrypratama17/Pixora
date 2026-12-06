@@ -1,7 +1,7 @@
 import SettingField from '@/shared/components/SettingField'
 import { useResizerStore } from '../store/resizer.store'
 import { inputClass } from '../const/const'
-import { Info, Link2, Unlink2 } from 'lucide-react'
+import { Link2, Unlink2 } from 'lucide-react'
 
 const ResizerSettings = () => {
   const { unit, width, height, keepAspectRatio, setUnit, setWidth, setHeight, setKeepAspectRatio } = useResizerStore()
