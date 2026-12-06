@@ -36,7 +36,7 @@ function getSourceFormat(format: string, compression?: string): OutputFormat {
   throw new Error('Unsopported source format')
 }
 
-export async function proccessImage(job: ImageJob): Promise<ImageResult> {
+export async function processImage(job: ImageJob): Promise<ImageResult> {
   if (!job || !isAbsolute(job.inputPath) || !allowedExtensions.has(extname(job.inputPath).toLowerCase())) {
     throw new Error('Invalid input image path')
   }
