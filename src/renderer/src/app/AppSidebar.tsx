@@ -1,6 +1,7 @@
 import { formatBytes } from '@/features/images/lib/image-utils'
 import { useImageQueueStore } from '@/features/images/store/image-queue.store'
-import { ArrowLeftRight, HardDrive, Layers3, Minimize2, ScanLine } from 'lucide-react'
+import PixoraLogo from '@/assets/pixora.png'
+import { ArrowLeftRight, HardDrive, Minimize2, ScanLine } from 'lucide-react'
 
 export type PixoraFeature = 'converter' | 'compressor' | 'resizer'
 
@@ -37,9 +38,7 @@ const AppSidebar = ({ active, onNavigate }: Props) => {
   return (
     <aside className='hidden min-h-screen w-64 shrink-0 flex-col border-r border-slate-800 bg-[#10161b] lg:flex'>
       <div className='flex items-center gap-3 p-6'>
-        <div className='flex h-11 w-11 items-center justify-center rounded-xl bg-lime-300'>
-          <Layers3 className='h-6 w-6 text-slate-950' />
-        </div>
+        <img src={PixoraLogo} alt='Pixora logo' className='h-10 w-10 shrink-0 object-contain' />
 
         <div>
           <h1 className='text-2xl font-bold tracking-tight text-white'>
