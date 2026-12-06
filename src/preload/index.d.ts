@@ -1,8 +1,12 @@
-import { ElectronAPI } from '@electron-toolkit/preload'
+import type { ImageJobOptions, ImageResult } from '../../shared/image.types'
 
 declare global {
   interface Window {
-    electron: ElectronAPI
-    api: unknown
+    pixora: {
+      selectOutputDirectory: () => Promise<string | null>
+      processImage: (file: File, options: ImageJobOptions) => Promise<ImageResult>
+    }
   }
 }
+
+export {}
