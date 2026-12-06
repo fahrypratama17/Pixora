@@ -18,7 +18,7 @@ asarUnpack:
   - '**/node_modules/@img/**/*'
 asar: true
 win:
-  icon: build/icon.ico
+  icon: build/pixora.png
   executableName: pixora
   target:
     - target: nsis
