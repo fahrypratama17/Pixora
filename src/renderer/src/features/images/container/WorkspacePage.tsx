@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowRight, FolderOpen, RotateCcw, LoaderCircle, ShieldCheck } from 'lucide-react'
+import { ArrowRight, FolderOpen, RotateCcw, LoaderCircle } from 'lucide-react'
 import ImageDropZone from '../components/ImageDropZone'
 import ImageQeueu from '../components/ImageQeueu'
 import type { PixoraFeature } from '@/app/AppSidebar'
@@ -42,16 +42,6 @@ export function WorkspacePage({ mode, title, description, settings, actionLabel 
           <ImageDropZone />
 
           <ImageQeueu />
-
-          <div className='flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 p-4'>
-            <ShieldCheck className='h-5 w-5 text-lime-300' />
-
-            <div>
-              <p className='text-sm font-semibold text-white'>Local Image Processing</p>
-
-              <p className='mt-1 text-xs text-slate-400'>Images are processed locally using Sharp.</p>
-            </div>
-          </div>
         </div>
 
         <aside className='rounded-2xl border border-slate-800 bg-[#151c23] xl:sticky xl:top-6'>

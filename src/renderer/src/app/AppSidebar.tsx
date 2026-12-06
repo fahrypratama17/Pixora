@@ -1,6 +1,6 @@
 import { formatBytes } from '@/features/images/lib/image-utils'
 import { useImageQueueStore } from '@/features/images/store/image-queue.store'
-import { ArrowLeftRight, HardDrive, Layers3, Minimize2, ScanLine, ShieldCheck } from 'lucide-react'
+import { ArrowLeftRight, HardDrive, Layers3, Minimize2, ScanLine } from 'lucide-react'
 
 export type PixoraFeature = 'converter' | 'compressor' | 'resizer'
 

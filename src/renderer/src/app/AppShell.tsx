@@ -46,7 +46,7 @@ const AppShell = ({ active, onNavigate, children }: Props) => {
         <main>{children}</main>
 
         <footer className='border-t border-slate-800 px-8 py-5 text-xs text-slate-500'>
-          Pixora Desktop — Frontend Preview
+          Pixora
         </footer>
       </div>
     </div>

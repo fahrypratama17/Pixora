@@ -80,14 +80,6 @@ const ResizerSettings = () => {
           {keepAspectRatio ? ' ON' : ' OFF'}
         </button>
       </SettingField>
-
-      <div className='flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-900 p-4'>
-        <Info className='h-5 w-5 shrink-0 text-lime-300' />
-
-        <p className='text-xs leading-5 text-slate-400'>
-          These settings are a frontend preview. Image resizing will be connected to Sharp later.
-        </p>
-      </div>
     </div>
   )
 }

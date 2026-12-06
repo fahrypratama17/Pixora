@@ -1,4 +1,3 @@
-import { HardDrive, LockKeyhole, Sparkles } from 'lucide-react'
 import { PixoraFeature } from './AppSidebar'
 
 const titles: Record<PixoraFeature, string> = {
