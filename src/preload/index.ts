@@ -1,22 +1,33 @@
-import { contextBridge } from 'electron'
+import { contextBridge, ipcRenderer, webUtils } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
+import { ImageJobOptions, ImageResult } from '../renderer/src/shared/types/image.type'
 
-// Custom APIs for renderer
-const api = {}
+const pixoraAPI = {
+  selectOutputDirectory: (): Promise<string | null> => {
+    return ipcRenderer.invoke('pixora:select-output-directory')
+  },
 
-// Use `contextBridge` APIs to expose Electron APIs to
-// renderer only if context isolation is enabled, otherwise
-// just add to the DOM global.
-if (process.contextIsolated) {
-  try {
-    contextBridge.exposeInMainWorld('electron', electronAPI)
-    contextBridge.exposeInMainWorld('api', api)
-  } catch (error) {
-    console.error(error)
+  processImage: (file: File, options: ImageJobOptions): Promise<ImageResult> => {
+    const inputPath = webUtils.getPathForFile(file)
+
+    if (!inputPath) {
+      throw new Error('File path is unavailable. Select a local image.')
+    }
+
+    return ipcRenderer.invoke('pixora:process-image', {
+      ...options,
+      inputPath
+    })
   }
+}
+
+if (process.contextIsolated) {
+  contextBridge.exposeInMainWorld('electron', electronAPI)
+
+  contextBridge.exposeInMainWorld('pixora', pixoraAPI)
 } else {
-  // @ts-ignore (define in dts)
-  window.electron = electronAPI
-  // @ts-ignore (define in dts)
-  window.api = api
+  Object.assign(window, {
+    electron: electronAPI,
+    pixora: pixoraAPI
+  })
 }
