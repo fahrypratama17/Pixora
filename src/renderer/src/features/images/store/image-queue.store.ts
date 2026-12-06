@@ -1,14 +1,34 @@
 import { create } from 'zustand'
-import { ImageQueueState, QueuedImage } from '../types/type'
+import type { QueuedImage } from '../types/type'
 import { getExtension, isSupportedImage } from '../lib/image-utils'
+
+type ImagePatch = Partial<Pick<QueuedImage, 'status' | 'outputPath' | 'outputSize' | 'error'>>
+
+interface ImageQueueState {
+  images: QueuedImage[]
+  selectedId: string | null
+  processing: boolean
+
+  addImages: (files: File[]) => number
+  removeImage: (id: string) => void
+  clearImages: () => void
+  selectImage: (id: string) => void
+
+  patchImage: (id: string, patch: ImagePatch) => void
+
+  setProcessing: (value: boolean) => void
+}
 
 const getIdentity = (file: File) => `${file.name}:${file.size}:${file.lastModified}`
 
 export const useImageQueueStore = create<ImageQueueState>()((set, get) => ({
   images: [],
   selectedId: null,
+  processing: false,
 
   addImages: files => {
+    if (get().processing) return 0
+
     const current = get().images
 
     const seen = new Set(current.map(({ file }) => getIdentity(file)))
@@ -31,7 +51,8 @@ export const useImageQueueStore = create<ImageQueueState>()((set, get) => ({
         size: file.size,
         extension: getExtension(file.name),
         previewUrl: URL.createObjectURL(file),
-        addedAt: Date.now()
+        addedAt: Date.now(),
+        status: 'pending'
       })
     }
 
@@ -46,6 +67,8 @@ export const useImageQueueStore = create<ImageQueueState>()((set, get) => ({
   },
 
   removeImage: id => {
+    if (get().processing) return
+
     const { images, selectedId } = get()
 
     const target = images.find(image => image.id === id)
@@ -62,7 +85,9 @@ export const useImageQueueStore = create<ImageQueueState>()((set, get) => ({
     })
   },
 
-  clearImage: () => {
+  clearImages: () => {
+    if (get().processing) return
+
     get().images.forEach(image => {
       URL.revokeObjectURL(image.previewUrl)
     })
@@ -73,11 +98,21 @@ export const useImageQueueStore = create<ImageQueueState>()((set, get) => ({
     })
   },
 
-  selectedImage: id => {
+  selectImage: id => {
     const exists = get().images.some(image => image.id === id)
 
     if (exists) {
       set({ selectedId: id })
     }
+  },
+
+  patchImage: (id, patch) => {
+    set(state => ({
+      images: state.images.map(image => (image.id === id ? { ...image, ...patch } : image))
+    }))
+  },
+
+  setProcessing: processing => {
+    set({ processing })
   }
 }))
