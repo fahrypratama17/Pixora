@@ -98,19 +98,6 @@ const AppSidebar = ({ active, onNavigate }: Props) => {
           </div>
         </div>
       </div>
-
-      <div className='mt-auto p-5'>
-        <div className='rounded-xl border border-lime-900/40 bg-lime-950/20 p-4'>
-          <div className='flex items-center gap-2 text-lime-300'>
-            <ShieldCheck className='h-4 w-4' />
-            <span className='text-xs font-semibold'>Privacy First</span>
-          </div>
-
-          <p className='mt-2 text-xs leading-5 text-slate-400'>Your image previews stay on your device.</p>
-        </div>
-
-        <p className='mt-4 text-xs text-slate-600'>Pixora v0.1.0</p>
-      </div>
     </aside>
   )
 }
